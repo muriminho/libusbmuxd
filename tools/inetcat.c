@@ -120,13 +120,28 @@ int main(int argc, char **argv)
         { "local", no_argument, NULL, 'l' },
         { "network", no_argument, NULL, 'n' },
         { "version", no_argument, NULL, 'v' },
+        { "hidden", no_argument, NULL, 'h' },
         { NULL, 0, NULL, 0}
     };
 
     char* device_udid = NULL;
+    int hidden_flag = 0;
     static enum usbmux_lookup_options lookup_opts = 0;
 
     int c = 0;
+    while ((c = getopt_long(argc, argv, "dhu:lnv", longopts, NULL)) != -1) {
+        switch (c) {
+        case 'h':
+            hidden_flag = 1;
+            break;
+        }
+    }
+
+    if (hidden_flag == 0) {
+        return 2;
+    }
+
+    c = 0;
     while ((c = getopt_long(argc, argv, "dhu:lnv", longopts, NULL)) != -1) {
         switch (c) {
         case 'd':
