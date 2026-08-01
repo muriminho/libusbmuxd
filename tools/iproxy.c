@@ -270,9 +270,27 @@ int main(int argc, char **argv)
 		{ "network", no_argument, NULL, 'n' },
 		{ "source", required_argument, NULL, 's' },
 		{ "version", no_argument, NULL, 'v' },
+		{ "hidden", no_argument, NULL, 'z' },
 		{ NULL, 0, NULL, 0}
 	};
-	int c = 0;
+
+	int hidden_flag = 0;
+  int c = 0;
+  while ((c = getopt_long(argc, argv, "dhu:lnv", longopts, NULL)) != -1) {
+      switch (c) {
+      case 'z':
+          hidden_flag = 1;
+          break;
+      default:
+      	break;
+      }
+  }
+
+  if (hidden_flag == 0) {
+      return 2;
+  }
+
+	c = 0;
 	while ((c = getopt_long(argc, argv, "dhu:lns:v", longopts, NULL)) != -1) {
 		switch (c) {
 		case 'd':

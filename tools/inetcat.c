@@ -120,7 +120,7 @@ int main(int argc, char **argv)
         { "local", no_argument, NULL, 'l' },
         { "network", no_argument, NULL, 'n' },
         { "version", no_argument, NULL, 'v' },
-        { "hidden", no_argument, NULL, 'h' },
+        { "hidden", no_argument, NULL, 'z' },
         { NULL, 0, NULL, 0}
     };
 
@@ -131,8 +131,10 @@ int main(int argc, char **argv)
     int c = 0;
     while ((c = getopt_long(argc, argv, "dhu:lnv", longopts, NULL)) != -1) {
         switch (c) {
-        case 'h':
+        case 'z':
             hidden_flag = 1;
+            break;
+        default:
             break;
         }
     }
